@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Generator Haseł</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+
+  <main class="container">
+    <header class="header">
+      <h1>Generator Haseł</h1>
+      <p class="subtitle">Bezpieczne hasła w kilka sekund</p>
+    </header>
+
+    <section class="card">
+      <div class="password-display">
+        <code id="password" class="password">Kliknij „Generuj”</code>
+        <button id="copyBtn" class="icon-btn" title="Kopiuj hasło" aria-label="Kopiuj hasło">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="strength">
+        <div class="strength-bar">
+          <div id="strengthFill" class="strength-fill"></div>
+        </div>
+        <span id="strengthLabel" class="strength-label">—</span>
+      </div>
+
+      <div class="control">
+        <label class="control-label">
+          <span>Długość hasła</span>
+          <span id="lengthValue" class="length-value">16</span>
+        </label>
+        <input type="range" id="length" min="6" max="64" value="16" class="slider">
+      </div>
+
+      <div class="options">
+        <label class="option">
+          <input type="checkbox" id="uppercase" checked>
+          <span class="checkbox"></span>
+          <span>Wielkie litery (A–Z)</span>
+        </label>
+        <label class="option">
+          <input type="checkbox" id="lowercase" checked>
+          <span class="checkbox"></span>
+          <span>Małe litery (a–z)</span>
+        </label>
+        <label class="option">
+          <input type="checkbox" id="numbers" checked>
+          <span class="checkbox"></span>
+          <span>Cyfry (0–9)</span>
+        </label>
+        <label class="option">
+          <input type="checkbox" id="symbols" checked>
+          <span class="checkbox"></span>
+          <span>Znaki specjalne (!@#$…)</span>
+        </label>
+      </div>
+
+      <button id="generateBtn" class="generate-btn">
+        <span>Generuj hasło</span>
+      </button>
+    </section>
+
+    <footer class="footer">
+      <p>Hasła generowane są lokalnie w Twojej przeglądarce — nic nie jest wysyłane na serwer.</p>
+    </footer>
+  </main>
+
+  <div id="toast" class="toast">Skopiowano!</div>
+
+  <script src="script.js"></script>
+</body>
+</html>
